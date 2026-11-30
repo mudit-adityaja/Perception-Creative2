@@ -43,6 +43,29 @@ python -m manim -qh test_scene.py FormulaFactorization
 
 Videos are written under `media\videos\<scene-file>\<quality>\`. Use `-p` to open the rendered video after Manim finishes.
 
+## Scene 3 and the shared rover
+
+Render the geometric reconstruction scene from the repository root:
+
+```cmd
+python -m manim --resolution 854,480 --fps 10 scenes/scene_3.py Scene3
+python -m manim -qh scenes/scene_3.py Scene3
+```
+
+The first command makes a 480p, 10 fps review clip. The second renders at 1080p, 60 fps for the final edit.
+
+Use [the shared rover model](scenes/rover.py) to put the same robot in another scene. The model includes two wheels, a domed head with a camera lens, an antenna, and two small grippers. It uses the project's sage and terracotta palette.
+
+```python
+from scenes.rover import ROVER_FLOOR_Z, make_rover
+
+rover = make_rover()
+rover.shift([0, 0, -ROVER_FLOOR_Z])
+self.add(rover)
+```
+
+The model starts at the robot body origin, with the camera facing local +X and the wheels resting at `ROVER_FLOOR_Z` (−0.43). The lens center is 0.4972 units forward (`CAMERA_PUSH`) and 0.8808 units up (`CAMERA_RISE`). The camera faces 32 degrees to one side of the chassis. These are Manim scene units.
+
 ## Shared visual style
 
 Use `project_style.py` for the project's fonts, colors, dimensions, and reusable `make_box` and `make_arrow` helpers. Import it in each scene and apply `style.apply_scene_style(self)` before adding objects.
