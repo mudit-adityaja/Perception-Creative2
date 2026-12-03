@@ -29,6 +29,12 @@ MiKTeX may offer to install extra TeX packages the first time a formula is rende
 
 ## Render scenes
 
+Scene 1 starter file:
+
+```cmd
+python -m manim -pql scenes\scene_1.py Scene1
+```
+
 Preview the starter scene at low quality:
 
 ```cmd
